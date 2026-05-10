@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="404 — Page not found. The Daily 404 has the full story.">
+<title>The Daily 404 — Page Goes Missing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1208;
+  --ink-light: #2e2010;
+  --paper: #f2e8d0;
+  --paper-dark: #e8dbc0;
+  --rule: #1a1208;
+  --muted: #5c4a2a;
+  --serif: 'PT Serif', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --blackletter: 'UnifrakturMaguntia', cursive;
+}
+
+html {
+  background: #c9bba0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── PAPER ── */
+.paper {
+  width: 100%;
+  max-width: 900px;
+  background: var(--paper);
+  box-shadow:
+    2px 2px 0 #b0a080,
+    4px 4px 0 #a09070,
+    6px 6px 12px rgba(0,0,0,0.35);
+  position: relative;
+  padding: 0 0 40px;
+  animation: drop-in 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-20px) rotate(-0.3deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(-0.15deg); }
+}
+
+/* Aged texture overlay */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* Foxing spots (age marks) */
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 8px 6px at 8% 12%, rgba(139,90,40,0.12) 0%, transparent 100%),
+    radial-gradient(ellipse 5px 4px at 92% 8%, rgba(139,90,40,0.1) 0%, transparent 100%),
+    radial-gradient(ellipse 10px 7px at 15% 85%, rgba(139,90,40,0.08) 0%, transparent 100%),
+    radial-gradient(ellipse 6px 5px at 78% 91%, rgba(139,90,40,0.11) 0%, transparent 100%),
+    radial-gradient(ellipse 4px 3px at 45% 6%, rgba(139,90,40,0.09) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content { position: relative; z-index: 2; }
+
+/* ── TOP STRIP ── */
+.top-strip {
+  border-bottom: 3px double var(--rule);
+  padding: 6px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  text-align: center;
+  padding: 16px 20px 10px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.masthead-name {
+  font-family: var(--blackletter);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.masthead-sub {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.masthead-sub .rule-ornament { flex: 1; height: 1px; background: var(--muted); max-width: 80px; }
+
+/* ── META ROW ── */
+.meta-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border-top: 1px solid var(--rule);
+  border-bottom: 3px double var(--rule);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.meta-cell {
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+}
+.meta-cell:nth-child(1) { justify-content: flex-start; color: var(--muted); }
+.meta-cell:nth-child(2) { justify-content: center; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); font-weight: 700; font-size: 11px; font-family: var(--display); letter-spacing: 0.02em; }
+.meta-cell:nth-child(3) { justify-content: flex-end; color: var(--muted); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  text-align: center;
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  padding: 5px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── HEADLINE BLOCK ── */
+.headline-block {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+.kicker {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.main-headline {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 5.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.deck {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--ink-light);
+  line-height: 1.4;
+  max-width: 600px;
+  margin: 0 auto 10px;
+}
+
+.byline {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.byline strong { color: var(--ink); }
+
+/* ── BODY GRID ── */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 220px;
+  gap: 0;
+}
+
+@media (max-width: 700px) {
+  .body-grid { grid-template-columns: 1fr; }
+  .sidebar { border-left: none !important; border-top: 3px double var(--rule); }
+}
+
+.col {
+  padding: 14px 16px;
+  border-right: 1px solid var(--rule);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.col:last-of-type { border-right: none; }
+.col p + p { text-indent: 1.2em; }
+.col p { margin-bottom: 0; }
+
+/* Drop cap */
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--display);
+  font-size: 4.2em;
+  font-weight: 900;
+  line-height: 0.78;
+  margin: 4px 6px 0 0;
+  color: var(--ink);
+}
+
+/* ── PHOTO BOX ── */
+.photo-box {
+  margin: 0 0 12px;
+  border: 1px solid var(--ink);
+}
+
+.photo-halftone {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background-color: var(--paper-dark);
+  background-image:
+    radial-gradient(circle, rgba(26,18,8,0.85) 30%, transparent 31%);
+  background-size: 5px 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The "figure" — a silhouette made of fewer dots */
+.photo-halftone::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 20%; right: 20%;
+  height: 75%;
+  background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(26,18,8,0.55) 0%, transparent 70%);
+}
+
+.photo-halftone::after {
+  content: '?';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(26,18,8,0.12);
+}
+
+.photo-caption {
+  padding: 5px 8px;
+  font-size: 10px;
+  font-style: italic;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  padding: 10px 8px;
+  margin: 14px 0;
+  text-align: center;
+}
+.pull-quote p {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-indent: 0 !important;
+}
+.pull-quote cite {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+  font-style: normal;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  border-left: 3px double var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-section {
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 14px;
+}
+
+.sidebar-head {
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 3px 8px;
+  margin: -12px -14px 10px;
+}
+
+/* Weather */
+.weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.weather-day { text-align: center; font-size: 11px; }
+.weather-temp { font-family: var(--display); font-weight: 700; font-size: 1.1rem; display: block; }
+.weather-icon { font-size: 1.2rem; display: block; margin-bottom: 2px; line-height: 1; }
+.weather-label { color: var(--muted); font-size: 10px; }
+
+/* Classifieds */
+.classified {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dotted var(--muted);
+}
+.classified:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.classified strong { font-family: var(--display); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; }
+
+/* Index box */
+.index-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--paper-dark);
+}
+.index-row:last-child { border-bottom: none; }
+.index-dots { flex: 1; border-bottom: 1px dotted var(--muted); margin: 0 6px 3px; }
+.index-pg { font-weight: 700; font-family: var(--display); }
+
+/* ── COUPON ── */
+.coupon-strip {
+  border-top: 3px double var(--rule);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.coupon {
+  border: 2px dashed var(--ink);
+  padding: 18px 28px;
+  text-align: center;
+  max-width: 380px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.coupon:hover { background: var(--paper-dark); }
+
+.coupon::before, .coupon::after {
+  content: '✂';
+  position: absolute;
+  top: -12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.coupon::before { left: 10px; }
+.coupon::after { right: 10px; transform: scaleX(-1); }
+
+.coupon-head {
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.coupon-title {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.coupon-fine {
+  font-size: 9.5px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ── FOOTER ── */
+.paper-footer {
+  border-top: 3px double var(--rule);
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="paper">
+<div class="content">
+
+  <!-- TOP STRIP -->
+  <div class="top-strip">
+    <span>Est. 1991 · The internet's paper of record</span>
+    <span>Late Edition</span>
+    <span>404 Cents per copy</span>
+  </div>
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-name">The Daily 404</div>
+    <div class="masthead-sub">
+      <span class="rule-ornament"></span>
+      <span>"All The News That's Fit To 404"</span>
+      <span class="rule-ornament"></span>
+    </div>
+  </div>
+
+  <!-- META ROW -->
+  <div class="meta-row">
+    <div class="meta-cell" id="dateCell">Loading date...</div>
+    <div class="meta-cell">BREAKING: PAGE NOT FOUND</div>
+    <div class="meta-cell">Vol. CDIV &nbsp;·&nbsp; No. 404</div>
+  </div>
+
+  <!-- SECTION LABEL -->
+  <div class="section-label">⬛ Missing Pages Desk · Special Report</div>
+
+  <!-- HEADLINE BLOCK -->
+  <div class="headline-block">
+    <div class="kicker">404 Error · Internet Crisis · Developing Story</div>
+    <h1 class="main-headline">
+      Local Page Goes Missing;<br>
+      Authorities Completely Baffled
+    </h1>
+    <p class="deck">
+      URL last seen heading toward server. No signs of struggle. Loved ones describe it as "always there when you needed it." A nation waits.
+    </p>
+    <p class="byline">By <strong>Staff Reporter</strong> · The Daily 404 &nbsp;|&nbsp; Updated <span id="timeCell">just now</span></p>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- COLUMN 1 -->
+    <div class="col">
+      <p class="dropcap">Authorities confirmed yesterday evening that a webpage, described by colleagues as "reliable," "always loading," and "frankly a bit boring," has gone missing without a trace. The URL, which had served the public faithfully for an unspecified number of years, was reported absent by a user who simply "wanted to read something."</p>
+      <p>"I typed the address exactly right," said the visibly shaken visitor, clutching a mug of rapidly cooling tea. "I always type it exactly right. This has never happened before." Investigators noted this was statistically improbable.</p>
+      <p>The missing page was last seen being deployed to a production server at approximately 11:47pm on a Tuesday — a time forensic web analysts describe as "a bad omen."</p>
+
+      <div class="pull-quote">
+        <p>"It was a good page. A solid page. It had a title tag and everything."</p>
+        <cite>— Anonymous Developer, weeping</cite>
+      </div>
+
+      <p>Search parties consisting of two developers and a designer with no database access have been dispatched. At press time, they were blaming each other.</p>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="col">
+      <div class="photo-box">
+        <div class="photo-halftone"></div>
+        <div class="photo-caption">ABOVE: Artist's impression of the missing page. Investigators say the resemblance is "probably accurate, give or take." — File photo, circa last Tuesday.</div>
+      </div>
+      <p>The incident has sent shockwaves through the broader internet community, with several users reportedly clicking the back button "at least three times" in disbelief. One source, who asked not to be named as they were supposed to be working, described the experience as "a lot."</p>
+      <p>"I refreshed," they told our correspondent. "Twice. Nothing. Then I just sat here for a moment and thought about my life choices."</p>
+      <p>Experts are divided on what happens next. Some believe the page may be recovered through a rigorous process of checking the sitemap. Others have suggested the sitemap itself may also be missing, a development this newspaper cannot yet confirm.</p>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="col">
+      <p>The developer responsible for the missing link issued a short statement from an undisclosed coworking space: <em>"It works on my machine."</em> The statement was accompanied by a screenshot of a terminal window and a thumbs-up emoji, which sources describe as "not helpful."</p>
+      <p>In a related development, the README file for the project has not been updated since 2019 and contains instructions for a version of Node that no longer exists.</p>
+
+      <div class="pull-quote">
+        <p>"It works on my machine."</p>
+        <cite>— The Developer, now unavailable on Slack</cite>
+      </div>
+
+      <p>Community members have rallied around the missing page's homepage, leaving flowers, sticky notes, and one printed copy of the W3C HTML spec in tribute. The homepage has issued a brief statement expressing "deep sadness" and noting that the 301 redirect "was always an option, really."</p>
+      <p>As this edition went to press, investigators said they were "close" to a breakthrough, a phrase they have used every thirty minutes since 9am.</p>
+      <p style="font-size:11px;font-style:italic;color:var(--muted);">Continued on Page 12, which is also missing.</p>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-head">Today's Forecast</div>
+        <div class="weather-grid">
+          <div class="weather-day">
+            <span class="weather-icon">⛅</span>
+            <span class="weather-temp">404°</span>
+            <span class="weather-label">Not Found</span>
+          </div>
+          <div class="weather-day">
+            <span class="weather-icon">🌧</span>
+            <span class="weather-temp">500°</span>
+            <span class="weather-label">Server Error</span>
+          </div>
+          <div class="weather-day">
+            <span class="weather-icon">☀️</span>
+            <span class="weather-temp">200°</span>
+            <span class="weather-label">OK (rare)</span>
+          </div>
+          <div class="weather-day">
+            <span class="weather-icon">🌀</span>
+            <span class="weather-temp">301°</span>
+            <span class="weather-label">Redirected</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-head">Inside This Edition</div>
+        <div class="index-row"><span>Missing semicolons</span><span class="index-dots"></span><span class="index-pg">2</span></div>
+        <div class="index-row"><span>npm audit fears</span><span class="index-dots"></span><span class="index-pg">3</span></div>
+        <div class="index-row"><span>Merge conflict grief</span><span class="index-dots"></span><span class="index-pg">5</span></div>
+        <div class="index-row"><span>It works on my machine</span><span class="index-dots"></span><span class="index-pg">7</span></div>
+        <div class="index-row"><span>Obituaries (links)</span><span class="index-dots"></span><span class="index-pg">404</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-head">Classifieds</div>
+
+        <div class="classified">
+          <strong>Lost & Found</strong>
+          Lost: one webpage, answers to "/about-us". Last seen in production. No questions asked. Call 1-800-NULL-PTR.
+        </div>
+
+        <div class="classified">
+          <strong>Help Wanted</strong>
+          Senior Dev needed. Must explain "it works on my machine" to clients professionally. Competitive salary. Unlimited coffee.
+        </div>
+
+        <div class="classified">
+          <strong>For Sale</strong>
+          Slightly used domain name. Good bones. Previous tenant a redirect. Motivated seller. Asking 3 ETH or best offer.
+        </div>
+
+        <div class="classified">
+          <strong>Announcements</strong>
+          The sitemap sends its regrets. It too is missing. Services to be held whenever DNS propagates.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COUPON -->
+  <div class="coupon-strip">
+    <a href="/" class="coupon">
+      <div class="coupon-head">✂ — Clip &amp; Redeem — ✂</div>
+      <div class="coupon-title">← Return to Safety</div>
+      <div class="coupon-fine">Present this coupon at the homepage for one (1) page that actually exists. Valid while pages last. Not responsible for further 404s. Offer expires never.</div>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="paper-footer">
+    <span>© The Daily 404 · All rights reserved, including the right to go missing</span>
+    <span>Printed on recycled HTTP requests</span>
+    <span>Not liable for lost URLs, broken links, or existential dread</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+function setDate() {
+  const now = new Date();
+  const days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const d = days[now.getDay()];
+  const m = months[now.getMonth()];
+  const day = now.getDate();
+  const yr  = now.getFullYear();
+  document.getElementById('dateCell').textContent = `${d}, ${m} ${day}, ${yr}`;
+
+  let h = now.getHours(), min = String(now.getMinutes()).padStart(2,'0');
+  const ampm = h >= 12 ? 'p.m.' : 'a.m.';
+  h = h % 12 || 12;
+  document.getElementById('timeCell').textContent = `${h}:${min} ${ampm}`;
+}
+setDate();
+</script>
+</body>
+</html>
